@@ -1,0 +1,247 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>灵感探寻</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Microsoft Yahei", Arial, sans-serif;
+            background: #f4f4f9;
+            padding: 20px 0;
+            min-height: 100vh;
+        }
+
+        /* 轮播区样式优化 */
+        .carousel-section {
+            text-align: center;
+            margin: 40px auto;
+            padding: 0 20px;
+            max-width: 1200px;
+        }
+
+            .carousel-section h2 {
+                font-size: 24px;
+                color: #333;
+                margin-bottom: 25px;
+                font-weight: 600;
+            }
+
+        .carousel {
+            display: block;
+            position: relative;
+            width: 100%;
+            max-width: 800px;
+            margin: 0 auto;
+            overflow: hidden;
+            border-radius: 8px;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        /* 轮播图容器 - 固定尺寸 */
+        .carousel-inner {
+            position: relative;
+            width: 100%;
+            height: 400px; /* 轮播图统一高度，宽度自适应容器 */
+        }
+
+            /* 核心修改：轮播图强制拉伸适配尺寸 */
+            .carousel-inner img {
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                display: none;
+                object-fit: fill; /* 替换cover为fill，强制拉伸适配 */
+            }
+
+                .carousel-inner img.active {
+                    display: block;
+                }
+
+        .carousel-navigation {
+            margin-top: 20px;
+        }
+
+        .carousel-btn {
+            display: inline-block;
+            margin: 0 8px;
+            padding: 10px 22px;
+            background: #007bff;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 14px;
+        }
+
+            .carousel-btn:hover {
+                background: #0056b3;
+                transform: translateY(-2px);
+                box-shadow: 0 4px 8px rgba(0, 91, 187, 0.2);
+            }
+
+        /* 功能卡片区 */
+        .feature-section {
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            margin: 50px auto;
+            padding: 0 20px;
+            max-width: 1200px;
+        }
+
+        .feature-card {
+            width: 100%;
+            max-width: 400px;
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.08);
+            text-align: center;
+        }
+
+            .feature-card h3 {
+                font-size: 20px;
+                color: #333;
+                margin-bottom: 15px;
+                font-weight: 600;
+            }
+
+            .feature-card p {
+                color: #666;
+                line-height: 1.6;
+                margin-bottom: 20px;
+            }
+
+            /* 核心修改：功能卡片图片强制拉伸适配 */
+            .feature-card img {
+                width: 100%;
+                height: 280px; /* 卡片图片统一高度 */
+                border-radius: 6px;
+                object-fit: fill; /* 强制拉伸，替换cover */
+                margin-bottom: 20px;
+                box-shadow: 0 1px 8px rgba(0, 0, 0, 0.05);
+            }
+
+            .feature-card button {
+                display: block;
+                margin: 0 auto;
+                padding: 12px 28px;
+                background: #007bff;
+                color: white;
+                border: none;
+                border-radius: 6px;
+                cursor: pointer;
+                transition: all 0.3s ease;
+                font-size: 14px;
+            }
+
+                .feature-card button:hover {
+                    background: #0056b3;
+                    transform: translateY(-2px);
+                    box-shadow: 0 4px 8px rgba(0, 91, 187, 0.2);
+                }
+
+        /* 响应式适配：小屏幕调整尺寸 */
+        @media (max-width: 768px) {
+            .carousel-inner {
+                height: 280px; /* 手机端轮播图高度 */
+            }
+
+            .feature-card img {
+                height: 220px; /* 手机端卡片图片高度 */
+            }
+
+            .carousel-section h2 {
+                font-size: 20px;
+            }
+
+            .feature-card h3 {
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <section class="carousel-section">
+        <h2>设计案例灵感</h2>
+        <div class="carousel">
+            <div class="carousel-inner">
+                <img src="img/design1.jpg" alt="串珠设计案例1" class="active">
+                <img src="img/design2.jpg" alt="串珠设计案例2">
+                <img src="img/design3.jpg" alt="串珠设计案例3">
+            </div>
+            <div class="carousel-navigation">
+                <button class="carousel-btn prev" onclick="prevImage()">上一张</button>
+                <button class="carousel-btn next" onclick="nextImage()">下一张</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="feature-section">
+        <div class="feature-card">
+            <h3>风格推荐区</h3>
+            <p>探索更多串珠设计风格</p>
+            <img src="img/style1.jpg" alt="风格1" id="style-recommendation">
+            <button onclick="randomStyle()">AI随机生成推荐风格</button>
+        </div>
+    </section>
+
+    <script>
+        let currentIndex = 0;
+        const images = document.querySelectorAll('.carousel-inner img');
+        const totalImages = images.length;
+
+        function showImage(index) {
+            images.forEach((img, i) => {
+                img.classList.toggle('active', i === index);
+            });
+            currentIndex = index;
+        }
+
+        function nextImage() {
+            currentIndex = (currentIndex + 1) % totalImages;
+            showImage(currentIndex);
+        }
+
+        function prevImage() {
+            currentIndex = (currentIndex - 1 + totalImages) % totalImages;
+            showImage(currentIndex);
+        }
+
+        function randomStyle() {
+            const styleImage = document.getElementById('style-recommendation');
+            const styleImages = ['img/style1.jpg', 'img/style2.jpg', 'img/style3.jpg'];
+            const randomIndex = Math.floor(Math.random() * styleImages.length);
+
+            // 图片切换动画
+            styleImage.style.opacity = 0;
+            setTimeout(() => {
+                styleImage.src = styleImages[randomIndex];
+                styleImage.style.opacity = 1;
+            }, 300);
+        }
+
+        // 自动轮播
+        setInterval(() => {
+            nextImage();
+        }, 3000);
+
+        // 初始化图片透明度
+        const styleImg = document.getElementById('style-recommendation');
+        styleImg.style.transition = 'opacity 0.3s ease-in-out';
+        styleImg.style.opacity = 1;
+
+        console.log('灵感探寻页面交互加载完成！');
+    </script>
+</body>
+</html>
